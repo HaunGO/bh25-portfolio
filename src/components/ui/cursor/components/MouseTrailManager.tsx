@@ -240,6 +240,8 @@ const MouseTrailManager = memo(function MouseTrailManager({
   }, []);
 
   const syncCursorTarget = useCallback((x: number, y: number, sourceElement?: HTMLElement | null) => {
+    if (!onCursorUpdate) return;
+
     const hitTarget = findCursorHitTarget(
       x,
       y,
@@ -301,18 +303,18 @@ const MouseTrailManager = memo(function MouseTrailManager({
       createRipple(e.clientX, e.clientY);
     }
     
-    onCursorUpdate({ isClicking: true });
+    onCursorUpdate?.({ isClicking: true });
   }, [createRipple, onCursorUpdate]);
 
   const handleMouseUp = useCallback(() => {
-    onCursorUpdate({ isClicking: false });
+    onCursorUpdate?.({ isClicking: false });
   }, [onCursorUpdate]);
 
   const handleMouseLeave = useCallback(() => {
     if (hijackActiveRef.current) return;
 
     lastPointerRef.current = null;
-    onCursorUpdate({
+    onCursorUpdate?.({
       isHovering: false,
       isVisible: false,
       target: null,
@@ -320,7 +322,7 @@ const MouseTrailManager = memo(function MouseTrailManager({
   }, [onCursorUpdate]);
 
   const handleScroll = useCallback(() => {
-    if (hijackActiveRef.current) return;
+    if (!onCursorUpdate || hijackActiveRef.current) return;
 
     const lastPointer = lastPointerRef.current;
     if (!lastPointer || scrollFrameRef.current !== null) return;
@@ -335,7 +337,7 @@ const MouseTrailManager = memo(function MouseTrailManager({
         sourceElement instanceof HTMLElement ? sourceElement : null
       );
     });
-  }, [syncCursorTarget]);
+  }, [onCursorUpdate, syncCursorTarget]);
 
   const handleScrollEnd = useCallback(() => {
     // Scroll end logic if needed

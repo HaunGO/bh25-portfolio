@@ -87,6 +87,9 @@ const AdvancedCursor = memo(function AdvancedCursor({
     return () => window.removeEventListener('resize', handleResize);
   }, [handleResize]);
 
+  const showCursorVisual = finalConfig.visual.enableRing;
+  const onCursorUpdate = showCursorVisual ? handleCursorUpdate : undefined;
+
   // Don't render if disabled or no device support
   if (finalConfig.disabled || disabled || (!hasMouse && !hasTouch)) {
     return null;
@@ -100,7 +103,7 @@ const AdvancedCursor = memo(function AdvancedCursor({
           <MouseTrailManager
             config={finalConfig.mouse}
             onTrailUpdate={handleTrailUpdate}
-            onCursorUpdate={handleCursorUpdate}
+            onCursorUpdate={onCursorUpdate}
             disabled={disabled}
           />
           <TrailRenderer
@@ -108,12 +111,14 @@ const AdvancedCursor = memo(function AdvancedCursor({
             trailData={trailLayers}
             viewportSize={viewportSize}
           />
-          <CursorVisual
-            position={{ x: cursorState.x, y: cursorState.y }}
-            state={cursorState}
-            config={finalConfig.visual}
-            viewportSize={viewportSize}
-          />
+          {showCursorVisual && (
+            <CursorVisual
+              position={{ x: cursorState.x, y: cursorState.y }}
+              state={cursorState}
+              config={finalConfig.visual}
+              viewportSize={viewportSize}
+            />
+          )}
         </>
       )}
 
@@ -123,7 +128,7 @@ const AdvancedCursor = memo(function AdvancedCursor({
           <TouchTrailManager
             config={finalConfig.touch}
             onTrailUpdate={handleTrailUpdate}
-            onCursorUpdate={handleCursorUpdate}
+            onCursorUpdate={onCursorUpdate}
             disabled={disabled}
           />
           <TrailRenderer
@@ -131,12 +136,14 @@ const AdvancedCursor = memo(function AdvancedCursor({
             trailData={trailLayers}
             viewportSize={viewportSize}
           />
-          <CursorVisual
-            position={{ x: cursorState.x, y: cursorState.y }}
-            state={cursorState}
-            config={finalConfig.visual}
-            viewportSize={viewportSize}
-          />
+          {showCursorVisual && (
+            <CursorVisual
+              position={{ x: cursorState.x, y: cursorState.y }}
+              state={cursorState}
+              config={finalConfig.visual}
+              viewportSize={viewportSize}
+            />
+          )}
         </>
       )}
     </>

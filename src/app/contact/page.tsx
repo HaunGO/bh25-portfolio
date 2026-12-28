@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { resumeData } from '@/data/resume';
 
 export const metadata: Metadata = {
-  title: 'Contact - BH25 Creative Portfolio',
+  title: 'Contact - BH`27 Creative Portfolio',
   description: 'Get in touch about opportunities, collaborations, or just to say hello.',
 };
 

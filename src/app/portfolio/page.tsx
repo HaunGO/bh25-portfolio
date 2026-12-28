@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Portfolio - BH25 Creative Portfolio',
+  title: 'Portfolio - BH`27 Creative Portfolio',
   description: 'Browse through my latest projects and case studies showcasing creative development work.',
 };
 
