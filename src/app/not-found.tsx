@@ -28,31 +28,6 @@ export default function NotFound() {
           >
             Go Home
           </Link>
-          
-          <div className="text-sm text-neutral-500 dark:text-neutral-500">
-            Or try one of these pages:
-          </div>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link 
-              href="/portfolio"
-              className="text-primary-600 dark:text-primary-400 hover:underline font-body"
-            >
-              Portfolio
-            </Link>
-            <Link 
-              href="/resume"
-              className="text-primary-600 dark:text-primary-400 hover:underline font-body"
-            >
-              Resume
-            </Link>
-            <Link 
-              href="/contact"
-              className="text-primary-600 dark:text-primary-400 hover:underline font-body"
-            >
-              Contact
-            </Link>
-          </div>
         </div>
       </div>
     </div>

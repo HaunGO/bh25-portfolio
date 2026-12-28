@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useCallback, useRef, type MouseEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import gsap from 'gsap';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
@@ -44,6 +44,33 @@ const getRandomRainbowColor = () => (
 
 export default function Footer({ className = '' }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
+  const copyTimeoutRef = useRef<number | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const email = resumeData.personalInfo.email;
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const input = document.createElement('textarea');
+      input.value = email;
+      input.setAttribute('readonly', '');
+      input.style.position = 'absolute';
+      input.style.left = '-9999px';
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+
+    setEmailCopied(true);
+    if (copyTimeoutRef.current) window.clearTimeout(copyTimeoutRef.current);
+    copyTimeoutRef.current = window.setTimeout(() => setEmailCopied(false), 2000);
+  }, [email]);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current) window.clearTimeout(copyTimeoutRef.current);
+  }, []);
 
   const handleTaglineItemEnter = useCallback((event: MouseEvent<HTMLSpanElement>) => {
     const target = event.currentTarget;
@@ -121,13 +148,18 @@ export default function Footer({ className = '' }: FooterProps) {
               className="relative w-fit space-y-2 px-10 py-7 text-left text-sm text-neutral-600 dark:text-neutral-400"
             >
               <h2 className="sr-only">Contact</h2>
-              <a
-                href={`mailto:${resumeData.personalInfo.email}`}
-                className="relative z-10 flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:underline "
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="relative z-10 flex items-center gap-2 text-left text-primary-600 dark:text-primary-400 hover:underline"
+                aria-label={emailCopied ? 'Email copied' : `Copy ${email}`}
               >
                 <MailIcon className="shrink-0" sx={{ fontSize: 24 }} aria-hidden="true" />
-                <span>{resumeData.personalInfo.email}</span>
-              </a>
+                <span>{emailCopied ? 'Copied' : email}</span>
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {emailCopied ? 'Email copied to clipboard' : ''}
+              </span>
               {resumeData.personalInfo.linkedin && (
                 <a
                   href={resumeData.personalInfo.linkedin}
