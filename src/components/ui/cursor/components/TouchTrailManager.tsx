@@ -27,22 +27,23 @@ const TouchTrailManager = memo(function TouchTrailManager({
   const handleTouchStart = useCallback((e: TouchEvent) => {
     const touch = e.touches[0];
     const touchZone = getTouchZone(touch.clientX, viewportWidth, config.touchZones);
-    const hitTarget = findCursorHitTarget(
-      touch.clientX,
-      touch.clientY,
-      config.hitRadius,
-      e.target instanceof HTMLElement ? e.target : null
-    );
-    
     setCurrentTouchZone(touchZone);
     setIsTouching(true);
-    onCursorUpdate({
-      x: touch.clientX,
-      y: touch.clientY,
-      isHovering: Boolean(hitTarget),
-      isVisible: true,
-      target: hitTarget,
-    });
+    if (onCursorUpdate) {
+      const hitTarget = findCursorHitTarget(
+        touch.clientX,
+        touch.clientY,
+        config.hitRadius,
+        e.target instanceof HTMLElement ? e.target : null
+      );
+      onCursorUpdate({
+        x: touch.clientX,
+        y: touch.clientY,
+        isHovering: Boolean(hitTarget),
+        isVisible: true,
+        target: hitTarget,
+      });
+    }
     
     // Only generate trails in the trail zone
     if (touchZone === 'trail') {
@@ -63,20 +64,21 @@ const TouchTrailManager = memo(function TouchTrailManager({
 
     const touch = e.touches[0];
     const svgPoint = screenToSVG(touch.clientX, touch.clientY);
-    const hitTarget = findCursorHitTarget(
-      touch.clientX,
-      touch.clientY,
-      config.hitRadius,
-      e.target instanceof HTMLElement ? e.target : null
-    );
-
-    onCursorUpdate({
-      x: touch.clientX,
-      y: touch.clientY,
-      isHovering: Boolean(hitTarget),
-      isVisible: true,
-      target: hitTarget,
-    });
+    if (onCursorUpdate) {
+      const hitTarget = findCursorHitTarget(
+        touch.clientX,
+        touch.clientY,
+        config.hitRadius,
+        e.target instanceof HTMLElement ? e.target : null
+      );
+      onCursorUpdate({
+        x: touch.clientX,
+        y: touch.clientY,
+        isHovering: Boolean(hitTarget),
+        isVisible: true,
+        target: hitTarget,
+      });
+    }
 
     if (currentTouchZone !== 'trail') return;
     
@@ -93,7 +95,7 @@ const TouchTrailManager = memo(function TouchTrailManager({
   const handleTouchEnd = useCallback(() => {
     setIsTouching(false);
     setCurrentTouchZone(null);
-    onCursorUpdate({
+    onCursorUpdate?.({
       isHovering: false,
       isVisible: false,
       target: null,

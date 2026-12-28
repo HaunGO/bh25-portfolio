@@ -130,14 +130,14 @@ export interface TrailRendererProps {
 export interface MouseTrailManagerProps {
   config: MouseTrailConfig;
   onTrailUpdate: (layers: TrailPoint[][]) => void;
-  onCursorUpdate: (update: CursorUpdate) => void;
+  onCursorUpdate?: (update: CursorUpdate) => void;
   disabled?: boolean;
 }
 
 export interface TouchTrailManagerProps {
   config: TouchTrailConfig;
   onTrailUpdate: (layers: TrailPoint[][]) => void;
-  onCursorUpdate: (update: CursorUpdate) => void;
+  onCursorUpdate?: (update: CursorUpdate) => void;
   disabled?: boolean;
 }
 

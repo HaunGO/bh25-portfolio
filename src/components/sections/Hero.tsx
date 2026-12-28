@@ -233,7 +233,7 @@ const Hero = memo(function Hero({ className = '', delay = 0.2, shouldAnimate = t
       <section 
         ref={heroRef}
         data-hero-section
-        className={`relative flex cursor-none items-center justify-start overflow-x-hidden py-52 h-auto lg:min-h-screen ${className}`}
+        className={`relative flex select-none items-center justify-start overflow-x-hidden py-52 h-auto lg:min-h-screen ${className}`}
         style={{ 
           opacity: (isClient && preloaderComplete) ? 1 : 0,
           visibility: (isClient && preloaderComplete) ? 'visible' : 'hidden'

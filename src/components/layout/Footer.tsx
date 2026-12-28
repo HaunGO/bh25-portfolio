@@ -175,7 +175,7 @@ export default function Footer({ className = '' }: FooterProps) {
               className="relative group text-purple-800 dark:text-purple-400 text-md w-full md:w-1/2 md:pr-4"
               cite="https://www.law.cornell.edu/ucc/1/1-308"
             >
-              <span className="opacity-60">&copy; {new Date().getFullYear()} Brandon Haun. All Rights Reserved.</span>
+              <span className="opacity-60">&copy; {Math.max(2027, new Date().getFullYear())} Brandon Haun. All Rights Reserved.</span>
               <span 
                 className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 px-2 py-1 bg-purple-600 dark:bg-purple-400 text-neutral-100 dark:text-neutral-900 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 "
                 role="tooltip"

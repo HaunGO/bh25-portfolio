@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Page Not Found - BH25 Creative Portfolio',
+  title: 'Page Not Found - BH`27 Creative Portfolio',
   description: 'The page you are looking for could not be found.',
 };
 

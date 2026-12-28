@@ -118,30 +118,3 @@ h1,h2,h3,h4,h5,h6 {
   @apply relative;
 }
 
-/* Hide the system pointer wherever the custom ring is showing.
-   !important beats the browser text I-beam and any cursor utilities. */
-html,
-body,
-body * {
-  cursor: none !important;
-}
-
-/* The ring is not shown in the header or footer, so the system pointer comes back. */
-header,
-header *,
-footer,
-footer * {
-  cursor: default !important;
-}
-
-header a,
-header button,
-header summary,
-header [role="button"],
-footer a,
-footer button,
-footer summary,
-footer [role="button"] {
-  cursor: pointer !important;
-}
-
