@@ -1,5 +1,4 @@
 export const taglines = [
-  'IMD OG',
   'Interactive Media Artst',
   'Creative Devloper', 
   'Frontend Engindeer',
